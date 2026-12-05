@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"rewrites":[{"destination":"/api/members.js","source":"/api/members"}]}
+{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"rewrites":[{"destination":"/api/members.js","source":"/api/members"}],"regions":["bom1"]}

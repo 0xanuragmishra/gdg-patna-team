@@ -191,40 +191,36 @@ main:has(.search:focus) .member{animation:none}
 .btn:disabled{animation:none}
 
 /* ---------- winter feel (CSS only) ---------- */
-:root{--bg:#f1f5fb;--snow:rgba(255,255,255,.95);--snow-soft:rgba(255,255,255,.7);--snow-glow:rgba(120,165,230,.38);--ice:#7fb2f5;--frost:rgba(255,255,255,.66);--frost-line:rgba(140,180,235,.34);--frost-hi:rgba(255,255,255,.9)}
-@media(prefers-color-scheme:dark){:root{--bg:#090d15;--snow:rgba(255,255,255,.85);--snow-soft:rgba(255,255,255,.45);--snow-glow:rgba(160,200,255,.16);--ice:#a8c7fa;--frost:rgba(22,27,38,.6);--frost-line:rgba(160,200,255,.16);--frost-hi:rgba(255,255,255,.07)}}
+:root{--bg:#f1f5fb;--snow:rgba(255,255,255,.95);--snow-soft:rgba(255,255,255,.7);--snow-glow:rgba(120,165,230,.38);--ice:#7fb2f5;--frost:rgba(255,255,255,.86);--frost-line:rgba(140,180,235,.34);--frost-hi:rgba(255,255,255,.9)}
+@media(prefers-color-scheme:dark){:root{--bg:#090d15;--snow:rgba(255,255,255,.85);--snow-soft:rgba(255,255,255,.45);--snow-glow:rgba(160,200,255,.16);--ice:#a8c7fa;--frost:rgba(22,27,38,.86);--frost-line:rgba(160,200,255,.16);--frost-hi:rgba(255,255,255,.07)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes snowfall{
-25%{background-position:58px 155px,194px 335px,154px 447.5px,440px 267.5px}
-50%{background-position:40px 310px,220px 550px,120px 595px,480px 445px}
-75%{background-position:22px 465px,246px 765px,86px 742.5px,520px 622.5px}
-100%{background-position:40px 620px,220px 980px,120px 890px,480px 800px}}
+@keyframes snowA{25%{transform:translate3d(18px,150px,0)}50%{transform:translate3d(0,300px,0)}75%{transform:translate3d(-18px,450px,0)}100%{transform:translate3d(0,600px,0)}}
+@keyframes snowB{25%{transform:translate3d(-24px,200px,0)}50%{transform:translate3d(0,400px,0)}75%{transform:translate3d(24px,600px,0)}100%{transform:translate3d(0,800px,0)}}
 /* icy aurora instead of the warm glow */
 body::before{background:
 radial-gradient(900px 520px at 8% -10%,rgba(120,175,255,.26),transparent 62%),
 radial-gradient(760px 460px at 100% -6%,rgba(140,215,240,.22),transparent 60%),
 radial-gradient(700px 480px at 88% 64%,rgba(185,175,255,.13),transparent 62%),
 radial-gradient(700px 480px at 0% 82%,rgba(150,200,255,.14),transparent 60%)}
-/* soft, sparse snow drifting gently over the page */
-body::after{content:"";position:fixed;inset:0;z-index:4;opacity:.9;pointer-events:none;
-background-image:
-radial-gradient(circle,var(--snow) 0 1.6px,var(--snow-glow) 2.6px,transparent 5px),
-radial-gradient(circle,var(--snow) 0 2.4px,var(--snow-glow) 3.6px,transparent 7px),
-radial-gradient(circle,var(--snow-soft) 0 3px,var(--snow-glow) 5px,transparent 10px),
-radial-gradient(circle,var(--snow-soft) 0 4px,var(--snow-glow) 8px,transparent 16px);
-background-size:310px 310px,430px 430px,590px 590px,710px 710px;
-background-position:40px 0,220px 120px,120px 300px,480px 90px;
--webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.25) 100%);
-animation:snowfall 30s linear infinite}
-/* frosted glass: snow glows softly through the big surfaces */
-.card,.toolbar,.empty{background:var(--frost);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-color:var(--frost-line);box-shadow:inset 0 1px 0 var(--frost-hi),var(--sh3)}
+/* soft, sparse snow: two layers moved with transform only (cheap for the GPU) */
+body::after,html::after{content:"";position:fixed;left:-40px;right:-40px;z-index:6;pointer-events:none;opacity:.9;will-change:transform}
+body::after{top:-600px;height:calc(100% + 600px);
+background-image:radial-gradient(circle,var(--snow) 0 1.6px,var(--snow-glow) 2.6px,transparent 5px),radial-gradient(circle,var(--snow-soft) 0 3px,var(--snow-glow) 5px,transparent 10px);
+background-size:300px 300px,600px 600px;background-position:40px 0,320px 210px;
+animation:snowA 26s linear infinite}
+html::after{top:-800px;height:calc(100% + 800px);
+background-image:radial-gradient(circle,var(--snow) 0 2.4px,var(--snow-glow) 3.6px,transparent 7px),radial-gradient(circle,var(--snow-soft) 0 4px,var(--snow-glow) 8px,transparent 16px);
+background-size:400px 400px,800px 800px;background-position:230px 120px,560px 90px;
+animation:snowB 38s linear infinite}
+/* frosted look without live blur (blur was heavy on slow devices) */
+.card,.toolbar,.empty{background:var(--frost);border-color:var(--frost-line);box-shadow:inset 0 1px 0 var(--frost-hi),var(--sh3)}
 .toolbar{box-shadow:inset 0 1px 0 var(--frost-hi),var(--sh1)}
 .member{border-color:var(--frost-line)}
 header{border-bottom-color:var(--frost-line)}
 h1::after{content:"\2744\FE0E";display:inline-block;margin-left:8px;font-size:.72em;font-weight:400;color:var(--ice);opacity:.85;animation:spin 18s linear infinite}
 footer{border-top-color:var(--frost-line)}
 footer::before,footer::after{content:"\2744\FE0E";display:inline-block;margin:0 10px;color:var(--ice);opacity:.8;animation:spin 18s linear infinite}
-@media(prefers-reduced-motion:reduce){body::after{display:none}}
+@media(prefers-reduced-motion:reduce){body::after,html::after{display:none}}
 /* cursive member names */
 .member .name{font-family:"Dancing Script","Segoe Script","Brush Script MT",cursive;font-weight:700;font-size:23px;letter-spacing:0;line-height:1.2;padding:2px 6px 3px 1px}
 @media(max-width:640px){.member .name{font-size:20px}}
@@ -280,6 +276,7 @@ footer::before,footer::after{content:"\2744\FE0E";display:inline-block;margin:0 
 var members = [];
 var editingId = null;
 
+function dlUrl(u){ u=String(u||""); return /^https?:/.test(u) ? u+(u.indexOf("?")>-1?"&":"?")+"download=1" : u; }
 function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 async function loadMembers(){
@@ -304,7 +301,7 @@ function render(){
   document.getElementById("empty").style.display = list.length ? "none" : "block";
   grid.innerHTML = list.map(function(m){
     var fname = (m.name||"photo").replace(/[^a-zA-Z0-9-_]+/g,"-") + ".jpg";
-    return '<div class="member"><img loading="lazy" src="'+esc(m.photoUrl||m.photo||"")+'" alt="'+esc(m.name)+'"><div class="info"><div class="name">'+esc(m.name)+'</div><div class="role">'+esc(m.role||'GDG Patna')+'</div><div class="date">'+esc(m.date||"")+'</div><div class="actions"><a class="btn ghost" href="'+esc(m.photoUrl||m.photo||"")+'" download="'+esc(fname)+'">Photo</a><button class="btn ghost" onclick="editMember(\''+m.id+'\')">Edit</button><button class="btn danger" onclick="delMember(\''+m.id+'\')">Remove</button></div></div></div>';
+    return '<div class="member"><img loading="lazy" src="'+esc(m.photoUrl||m.photo||"")+'" alt="'+esc(m.name)+'"><div class="info"><div class="name">'+esc(m.name)+'</div><div class="role">'+esc(m.role||'GDG Patna')+'</div><div class="date">'+esc(m.date||"")+'</div><div class="actions"><a class="btn ghost" href="'+esc(dlUrl(m.photoUrl||m.photo||""))+'" download="'+esc(fname)+'">Photo</a><button class="btn ghost" onclick="editMember(\''+m.id+'\')">Edit</button><button class="btn danger" onclick="delMember(\''+m.id+'\')">Remove</button></div></div></div>';
   }).join("");
 }
 
@@ -404,10 +401,10 @@ document.getElementById("downloadAllBtn").addEventListener("click", async functi
   for(var i=0;i<members.length;i++){
     var m = members[i];
     var a = document.createElement("a");
-    a.href = m.photoUrl||m.photo||"";
+    a.href = dlUrl(m.photoUrl||m.photo||"");
     a.download = (m.name||"photo").replace(/[^a-zA-Z0-9-_]+/g,"-") + ".jpg";
     document.body.appendChild(a); a.click(); a.remove();
-    await new Promise(function(res){ setTimeout(res, 600); });
+    await new Promise(function(res){ setTimeout(res, 300); });
   }
 });
 
