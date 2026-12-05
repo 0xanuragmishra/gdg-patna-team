@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDG Patna Team</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="description" content="GDG Patna Team Members - upload your photo, it is saved on the server. Admin can open the link anytime to download and edit photos.">
+<style>
+:root{--blue:#4285F4;--red:#EA4335;--yellow:#FBBC04;--green:#34A853;--ink:#202124;--muted:#5f6368;--line:#e8eaed;--bg:#f8f9fa}
+*{box-sizing:border-box} html,body{overflow-x:clip} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 16px;position:sticky;top:0;z-index:5}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+main{padding:22px 0 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+h2{font-size:18px;margin:0 0 6px} p{color:var(--muted);font-size:14px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input[type=text]{width:100%;padding:12px;border:1px solid #dadce0;border-radius:10px;font-size:16px}
+input[type=file]{width:100%}
+.preview{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);display:none;margin-top:10px}
+.btn{background:var(--blue);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #dadce0}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #f5c6c0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.search{flex:1;min-width:200px;padding:12px;border:1px solid #dadce0;border-radius:999px;font-size:16px}
+.count{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.member{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.member img{width:100%;height:220px;object-fit:cover;display:block;background:#eee}
+.member .info{padding:12px}
+.member .name{font-weight:700;font-size:16px}
+.member .role{color:var(--muted);font-size:13px;margin-top:2px}
+.member .date{color:var(--muted);font-size:12px;margin-top:6px}
+.member .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.member .actions .btn{padding:8px 12px;min-height:40px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.note{background:#e8f0fe;border:1px solid #c2d7ff;border-radius:12px;padding:12px;font-size:13px;color:#174ea6;line-height:1.5}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(max-width:640px){.wrap{padding:0 12px} header{padding:14px 12px} h1{font-size:19px} main{padding:16px 0 32px} .card{padding:14px;border-radius:14px} .toolbar{flex-direction:column;align-items:stretch} .search{width:100%;min-width:0} .toolbar .row{flex-direction:column;align-items:stretch} .toolbar .btn{width:100%} .grid{grid-template-columns:repeat(2,1fr);gap:10px} .member img{height:180px} .member .info{padding:10px} .member .actions{flex-direction:column} .member .actions .btn{width:100%;text-align:center} .row .btn{flex:1}}
+@media(max-width:380px){.grid{grid-template-columns:1fr} .member img{height:260px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><p class="sub">Google Developer Groups</p><h1>GDG Patna Team</h1></div>
+</div></header>
+<main><div class="wrap">
+
+<div class="card">
+<h2>Add your photo</h2>
+<p>Upload your best photo and write your name - your card will appear on the team wall right away.</p>
+<form id="form">
+<label for="name">Name *</label>
+<input id="name" type="text" placeholder="e.g. Anurag Mishra" required maxlength="60">
+<label for="role">Role</label>
+<input id="role" type="text" placeholder="e.g. Organizer, Lead, Volunteer" maxlength="60">
+<label for="photo">Photo *</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" class="preview" alt="Photo preview">
+<div class="row" style="margin-top:16px">
+<button class="btn" id="uploadBtn" type="submit">Upload photo</button>
+<button class="btn ghost" type="button" id="clearBtn">Clear</button>
+</div>
+<p id="msg" style="margin:10px 0 0"></p>
+</form>
+<div class="note" style="margin-top:16px"><b>Saved on the server:</b> Photos are stored in Vercel Blob, not in your browser. Clearing cookies, cache or history will not delete them. Open this link anytime to download or edit any member photo.</div>
+</div>
+
+<div class="toolbar">
+<div><span class="count" id="count">Loading...</span></div>
+<input class="search" id="search" type="text" placeholder="Search by name or role...">
+<div class="row">
+<button class="btn ghost" id="downloadAllBtn" type="button">Download all photos</button>
+<button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
+</div>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">No members yet - upload the first photo above.</div>
+
+</div></main>
+<footer>GDG Patna • Build • Connect • Grow</footer>
+
+<script>
+var members = [];
+var editingId = null;
+
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+async function loadMembers(){
+  document.getElementById("count").textContent = "Loading...";
+  try{
+    var r = await fetch("/api/members", {cache:"no-store"});
+    if(!r.ok) throw new Error("Server error " + r.status);
+    var d = await r.json();
+    members = Array.isArray(d.members) ? d.members : [];
+  }catch(e){
+    document.getElementById("count").textContent = "Could not load - check connection and Refresh";
+    members = [];
+  }
+  render();
+}
+
+function render(){
+  var q = (document.getElementById("search").value||"").toLowerCase();
+  var grid = document.getElementById("grid");
+  var list = members.filter(function(m){ return !q || (m.name+' '+(m.role||'')).toLowerCase().indexOf(q)>-1; });
+  document.getElementById("count").textContent = members.length + " members";
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  grid.innerHTML = list.map(function(m){
+    var fname = (m.name||"photo").replace(/[^a-zA-Z0-9-_]+/g,"-") + ".jpg";
+    return '<div class="member"><img loading="lazy" src="'+esc(m.photoUrl||m.photo||"")+'" alt="'+esc(m.name)+'"><div class="info"><div class="name">'+esc(m.name)+'</div><div class="role">'+esc(m.role||'GDG Patna')+'</div><div class="date">'+esc(m.date||"")+'</div><div class="actions"><a class="btn ghost" href="'+esc(m.photoUrl||m.photo||"")+'" download="'+esc(fname)+'">Download</a><button class="btn ghost" onclick="editMember(\''+m.id+'\')">Edit</button><button class="btn danger" onclick="delMember(\''+m.id+'\')">Delete</button></div></div></div>';
+  }).join("");
+}
+
+window.editMember = function(id){
+  var m = members.find(function(x){ return x.id===id; });
+  if(!m) return;
+  editingId = id;
+  document.getElementById("name").value = m.name||"";
+  document.getElementById("role").value = m.role||"";
+  document.getElementById("photo").required = false;
+  var p = document.getElementById("preview");
+  if(m.photoUrl||m.photo){ p.src = m.photoUrl||m.photo; p.style.display="block"; delete p.dataset.dataurl; }
+  document.getElementById("uploadBtn").textContent = "Save changes";
+  document.getElementById("msg").textContent = "Editing " + m.name + " - change name, role or photo, then Save changes.";
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+
+window.delMember = async function(id){
+  if(!confirm("Delete this photo?")) return;
+  try{
+    var r = await fetch("/api/members?id="+encodeURIComponent(id), {method:"DELETE"});
+    if(!r.ok) throw new Error("Delete failed");
+    await loadMembers();
+  }catch(e){ alert("Delete failed - please try again."); }
+};
+
+function compressImage(file, cb){
+  var img = new Image();
+  var url = URL.createObjectURL(file);
+  img.onload = function(){
+    var max = 800, w = img.width, h = img.height;
+    if(w>max || h>max){ var s = Math.min(max/w, max/h); w=Math.round(w*s); h=Math.round(h*s); }
+    var c = document.createElement("canvas"); c.width=w; c.height=h;
+    c.getContext("2d").drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    cb(c.toDataURL("image/jpeg", 0.8));
+  };
+  img.onerror = function(){ alert("Could not read this photo, please try another one."); };
+  img.src = url;
+}
+
+document.getElementById("photo").addEventListener("change", function(e){
+  var f = e.target.files[0]; if(!f) return;
+  compressImage(f, function(dataUrl){
+    var p = document.getElementById("preview"); p.src=dataUrl; p.style.display="block";
+    p.dataset.dataurl = dataUrl;
+  });
+});
+
+document.getElementById("form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var role = document.getElementById("role").value.trim();
+  var preview = document.getElementById("preview");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("uploadBtn");
+  if(!name){ msg.textContent="Please add your name."; return; }
+  if(!editingId && !preview.dataset.dataurl){ msg.textContent="Please add your photo."; return; }
+  btn.disabled=true; btn.textContent = editingId ? "Saving..." : "Uploading...";
+  msg.textContent = "Saving to server...";
+  try{
+    var body = {name:name, role:role};
+    if(editingId) body.id = editingId;
+    if(preview.dataset.dataurl) body.photo = preview.dataset.dataurl;
+    var r = await fetch("/api/members", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+    if(!r.ok){ var t = await r.text(); throw new Error(t||("Server error "+r.status)); }
+    msg.textContent = editingId ? "Changes saved!" : "Uploaded! Saved on the server - it will stay even if you clear cookies.";
+    document.getElementById("form").reset(); preview.style.display="none"; delete preview.dataset.dataurl;
+    editingId = null; btn.textContent="Upload photo"; document.getElementById("photo").required = true;
+    await loadMembers();
+  }catch(err){
+    msg.textContent = "Save failed - please try again. " + (err.message||"");
+  }
+  btn.disabled=false;
+  if(!editingId) btn.textContent="Upload photo";
+});
+
+document.getElementById("clearBtn").addEventListener("click", function(){
+  document.getElementById("form").reset();
+  var p=document.getElementById("preview"); p.style.display="none"; delete p.dataset.dataurl;
+  editingId = null; document.getElementById("uploadBtn").textContent="Upload photo"; document.getElementById("photo").required = true;
+  document.getElementById("msg").textContent="";
+});
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("refreshBtn").addEventListener("click", loadMembers);
+document.getElementById("downloadAllBtn").addEventListener("click", async function(){
+  if(!members.length){ alert("No photos to download yet."); return; }
+  for(var i=0;i<members.length;i++){
+    var m = members[i];
+    var a = document.createElement("a");
+    a.href = m.photoUrl||m.photo||"";
+    a.download = (m.name||"photo").replace(/[^a-zA-Z0-9-_]+/g,"-") + ".jpg";
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise(function(res){ setTimeout(res, 600); });
+  }
+});
+
+loadMembers();
+</script>
+</body>
+</html>
