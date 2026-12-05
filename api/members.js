@@ -19,6 +19,7 @@ async function saveMembers(members) {
     access: "public",
     contentType: "application/json",
     addRandomSuffix: false,
+    allowOverwrite: true,
     token: TOKEN,
   });
 }
@@ -59,6 +60,7 @@ export default async function handler(req, res) {
             access: "public",
             contentType: "image/jpeg",
             addRandomSuffix: false,
+            allowOverwrite: true,
             token: TOKEN,
           });
           m.photoUrl = uploaded.url;
@@ -79,6 +81,7 @@ export default async function handler(req, res) {
         access: "public",
         contentType: "image/jpeg",
         addRandomSuffix: false,
+        allowOverwrite: true,
         token: TOKEN,
       });
       const member = { id, name, role, photoUrl: uploaded.url, date: now };
