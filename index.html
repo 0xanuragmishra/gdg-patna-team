@@ -11,21 +11,26 @@
 :root{--blue:#4285F4;--red:#EA4335;--yellow:#FBBC04;--green:#34A853;--ink:#202124;--muted:#5f6368;--line:#e8eaed;--bg:#f8f9fa}
 *{box-sizing:border-box} html,body{overflow-x:clip} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
 img{max-width:100%}
+.strip{display:flex;height:6px}.strip i{flex:1;display:block}.strip i:nth-child(1){background:var(--blue)}.strip i:nth-child(2){background:var(--red)}.strip i:nth-child(3){background:var(--yellow)}.strip i:nth-child(4){background:var(--green)}
 header{background:#fff;border-bottom:1px solid var(--line);padding:18px 16px;position:sticky;top:0;z-index:5}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-h1{font-size:22px;margin:0}
-.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+h1{font-size:24px;margin:0} h1 span{color:var(--blue)}
 main{padding:22px 0 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
-h2{font-size:18px;margin:0 0 6px} p{color:var(--muted);font-size:14px;line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:20px;margin:0 0 6px} p{color:var(--muted);font-size:14px;line-height:1.5}
 label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
 input[type=text]{width:100%;padding:12px;border:1px solid #dadce0;border-radius:10px;font-size:16px}
-input[type=file]{width:100%}
-.preview{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);display:none;margin-top:10px}
-.btn{background:var(--blue);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.dropzone{border:2px dashed #dadce0;border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;background:#fafafa}
+.dropzone:hover,.dropzone.over{border-color:var(--blue);background:#f0f6ff}
+.dropzone b{display:block;font-size:16px}
+.dropzone span{color:var(--muted);font-size:13px}
+.preview{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);display:none;margin:14px auto 0}
+.btn{background:var(--blue);color:#fff;border:0;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid #dadce0}
 .btn.danger{background:#fff;color:var(--red);border:1px solid #f5c6c0}
+.btn.green{background:var(--green)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
 .search{flex:1;min-width:200px;padding:12px;border:1px solid #dadce0;border-radius:999px;font-size:16px}
@@ -42,13 +47,15 @@ input[type=file]{width:100%}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
 .note{background:#e8f0fe;border:1px solid #c2d7ff;border-radius:12px;padding:12px;font-size:13px;color:#174ea6;line-height:1.5}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-@media(max-width:640px){.wrap{padding:0 12px} header{padding:14px 12px} h1{font-size:19px} main{padding:16px 0 32px} .card{padding:14px;border-radius:14px} .toolbar{flex-direction:column;align-items:stretch} .search{width:100%;min-width:0} .toolbar .row{flex-direction:column;align-items:stretch} .toolbar .btn{width:100%} .grid{grid-template-columns:repeat(2,1fr);gap:10px} .member img{height:180px} .member .info{padding:10px} .member .actions{flex-direction:column} .member .actions .btn{width:100%;text-align:center} .row .btn{flex:1}}
+@media(max-width:640px){.wrap{padding:0 12px} header{padding:14px 12px} h1{font-size:20px} main{padding:16px 0 32px} .card{padding:14px;border-radius:14px} .toolbar{flex-direction:column;align-items:stretch} .search{width:100%;min-width:0} .toolbar .row{flex-direction:column;align-items:stretch} .toolbar .btn{width:100%} .grid{grid-template-columns:repeat(2,1fr);gap:10px} .member img{height:180px} .member .info{padding:10px} .member .actions{flex-direction:column} .member .actions .btn{width:100%;text-align:center} .row .btn{flex:1}}
 @media(max-width:380px){.grid{grid-template-columns:1fr} .member img{height:260px}}
 </style>
 </head>
 <body>
+<div class="strip"><i></i><i></i><i></i><i></i></div>
 <header><div class="wrap">
-<div><p class="sub">Google Developer Groups</p><h1>GDG Patna Team</h1></div>
+<p class="eyebrow">Google Developer Groups</p>
+<h1>GDG <span>Patna</span> Team</h1>
 </div></header>
 <main><div class="wrap">
 
@@ -56,33 +63,37 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px;padding-
 <h2>Add your photo</h2>
 <p>Upload your best photo and write your name - your card will appear on the team wall right away.</p>
 <form id="form">
-<label for="name">Name *</label>
+<div class="dropzone" id="dropzone" tabindex="0">
+<b>Choose a photo</b>
+<span>Click or drag your photo here • JPG, PNG • Max 10 MB</span>
+<img id="preview" class="preview" alt="Photo preview">
+</div>
+<input id="photo" type="file" accept="image/*" hidden>
+<label for="name">Full Name *</label>
 <input id="name" type="text" placeholder="e.g. Anurag Mishra" required maxlength="60">
 <label for="role">Role</label>
 <input id="role" type="text" placeholder="e.g. Organizer, Lead, Volunteer" maxlength="60">
-<label for="photo">Photo *</label>
-<input id="photo" type="file" accept="image/*">
-<img id="preview" class="preview" alt="Photo preview">
 <div class="row" style="margin-top:16px">
-<button class="btn" id="uploadBtn" type="submit">Upload photo</button>
-<button class="btn ghost" type="button" id="clearBtn">Clear</button>
+<button class="btn" id="uploadBtn" type="submit">+ Add to Team Wall</button>
+<button class="btn ghost" type="button" id="clearBtn">Clear form</button>
 </div>
 <p id="msg" style="margin:10px 0 0"></p>
 </form>
 <div class="note" style="margin-top:16px"><b>Saved on the server:</b> Photos are stored in Vercel Blob, not in your browser. Clearing cookies, cache or history will not delete them. Open this link anytime to download or edit any member photo.</div>
 </div>
 
+<h2>Team Wall</h2>
 <div class="toolbar">
 <div><span class="count" id="count">Loading...</span></div>
 <input class="search" id="search" type="text" placeholder="Search by name or role...">
 <div class="row">
-<button class="btn ghost" id="downloadAllBtn" type="button">Download all photos</button>
+<button class="btn green" id="downloadAllBtn" type="button">Download All Photos</button>
 <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
 </div>
 </div>
 
 <div class="grid" id="grid"></div>
-<div class="empty" id="empty">No members yet - upload the first photo above.</div>
+<div class="empty" id="empty"><b>No members yet</b><br>Add the first member using the form. As soon as a photo is uploaded, a card will appear here.</div>
 
 </div></main>
 <footer>GDG Patna • Build • Connect • Grow</footer>
@@ -115,7 +126,7 @@ function render(){
   document.getElementById("empty").style.display = list.length ? "none" : "block";
   grid.innerHTML = list.map(function(m){
     var fname = (m.name||"photo").replace(/[^a-zA-Z0-9-_]+/g,"-") + ".jpg";
-    return '<div class="member"><img loading="lazy" src="'+esc(m.photoUrl||m.photo||"")+'" alt="'+esc(m.name)+'"><div class="info"><div class="name">'+esc(m.name)+'</div><div class="role">'+esc(m.role||'GDG Patna')+'</div><div class="date">'+esc(m.date||"")+'</div><div class="actions"><a class="btn ghost" href="'+esc(m.photoUrl||m.photo||"")+'" download="'+esc(fname)+'">Download</a><button class="btn ghost" onclick="editMember(\''+m.id+'\')">Edit</button><button class="btn danger" onclick="delMember(\''+m.id+'\')">Delete</button></div></div></div>';
+    return '<div class="member"><img loading="lazy" src="'+esc(m.photoUrl||m.photo||"")+'" alt="'+esc(m.name)+'"><div class="info"><div class="name">'+esc(m.name)+'</div><div class="role">'+esc(m.role||'GDG Patna')+'</div><div class="date">'+esc(m.date||"")+'</div><div class="actions"><a class="btn ghost" href="'+esc(m.photoUrl||m.photo||"")+'" download="'+esc(fname)+'">Photo</a><button class="btn ghost" onclick="editMember(\''+m.id+'\')">Edit</button><button class="btn danger" onclick="delMember(\''+m.id+'\')">Remove</button></div></div></div>';
   }).join("");
 }
 
@@ -125,7 +136,6 @@ window.editMember = function(id){
   editingId = id;
   document.getElementById("name").value = m.name||"";
   document.getElementById("role").value = m.role||"";
-  document.getElementById("photo").required = false;
   var p = document.getElementById("preview");
   if(m.photoUrl||m.photo){ p.src = m.photoUrl||m.photo; p.style.display="block"; delete p.dataset.dataurl; }
   document.getElementById("uploadBtn").textContent = "Save changes";
@@ -134,15 +144,16 @@ window.editMember = function(id){
 };
 
 window.delMember = async function(id){
-  if(!confirm("Delete this photo?")) return;
+  if(!confirm("Remove this photo?")) return;
   try{
     var r = await fetch("/api/members?id="+encodeURIComponent(id), {method:"DELETE"});
     if(!r.ok) throw new Error("Delete failed");
     await loadMembers();
-  }catch(e){ alert("Delete failed - please try again."); }
+  }catch(e){ alert("Remove failed - please try again."); }
 };
 
 function compressImage(file, cb){
+  if(file.size > 10*1024*1024){ alert("Photo must be under 10 MB."); return; }
   var img = new Image();
   var url = URL.createObjectURL(file);
   img.onload = function(){
@@ -157,13 +168,22 @@ function compressImage(file, cb){
   img.src = url;
 }
 
-document.getElementById("photo").addEventListener("change", function(e){
-  var f = e.target.files[0]; if(!f) return;
+function handleFile(f){
+  if(!f) return;
   compressImage(f, function(dataUrl){
     var p = document.getElementById("preview"); p.src=dataUrl; p.style.display="block";
     p.dataset.dataurl = dataUrl;
   });
-});
+}
+
+var dz = document.getElementById("dropzone");
+var fileInput = document.getElementById("photo");
+dz.addEventListener("click", function(){ fileInput.click(); });
+dz.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); } });
+dz.addEventListener("dragover", function(e){ e.preventDefault(); dz.classList.add("over"); });
+dz.addEventListener("dragleave", function(){ dz.classList.remove("over"); });
+dz.addEventListener("drop", function(e){ e.preventDefault(); dz.classList.remove("over"); if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener("change", function(e){ handleFile(e.target.files[0]); });
 
 document.getElementById("form").addEventListener("submit", async function(e){
   e.preventDefault();
@@ -182,21 +202,21 @@ document.getElementById("form").addEventListener("submit", async function(e){
     if(preview.dataset.dataurl) body.photo = preview.dataset.dataurl;
     var r = await fetch("/api/members", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
     if(!r.ok){ var t = await r.text(); throw new Error(t||("Server error "+r.status)); }
-    msg.textContent = editingId ? "Changes saved!" : "Uploaded! Saved on the server - it will stay even if you clear cookies.";
+    msg.textContent = editingId ? "Changes saved!" : "Added to Team Wall! Saved on the server - it will stay even if you clear cookies.";
     document.getElementById("form").reset(); preview.style.display="none"; delete preview.dataset.dataurl;
-    editingId = null; btn.textContent="Upload photo"; document.getElementById("photo").required = true;
+    editingId = null; btn.textContent="+ Add to Team Wall";
     await loadMembers();
   }catch(err){
     msg.textContent = "Save failed - please try again. " + (err.message||"");
   }
   btn.disabled=false;
-  if(!editingId) btn.textContent="Upload photo";
+  if(!editingId) btn.textContent="+ Add to Team Wall";
 });
 
 document.getElementById("clearBtn").addEventListener("click", function(){
   document.getElementById("form").reset();
   var p=document.getElementById("preview"); p.style.display="none"; delete p.dataset.dataurl;
-  editingId = null; document.getElementById("uploadBtn").textContent="Upload photo"; document.getElementById("photo").required = true;
+  editingId = null; document.getElementById("uploadBtn").textContent="+ Add to Team Wall";
   document.getElementById("msg").textContent="";
 });
 document.getElementById("search").addEventListener("input", render);
